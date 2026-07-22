@@ -95,6 +95,7 @@
                                 @endif
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                @if(!in_array($u->email, ['admin@gmail.com', 'demoadmin@gmail.com']))
                                 <form action="{{ route('deleteUser', $u->id) }}" method="post" class="inline">
                                     @method('delete')
                                     @csrf
@@ -104,6 +105,7 @@
                                         </svg>
                                     </button>
                                 </form>
+                                @endif
                             </td>
                         </tr>
                         @endforeach

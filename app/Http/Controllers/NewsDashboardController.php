@@ -62,13 +62,15 @@ class NewsDashboardController extends Controller
     {
         $validatedData = $request->validate([
             'title' => 'required|max:255',
-            'slug' => 'required|unique:courses',
+            'slug' => 'required|unique:news',
             'image' => 'image|file|max:51200',
             'body' => 'required',
         ]);
 
         if ($request->file('image')) {
-            $validatedData['image'] = $request->file('image')->store('course-images');
+            // Store in public/storage/course-images
+            $imagePath = $request->file('image')->store('course-images', 'public_direct');
+            $validatedData['image'] = 'course-images/' . basename($imagePath);
         }
 
         $validatedData['user_id'] = auth()->user()->id;
@@ -108,10 +110,17 @@ class NewsDashboardController extends Controller
         $validatedData = $request->validate($rules);
 
         if ($request->file('image')) {
-            // Sesuaikan pengelolaan gambar sesuai kebutuhan Anda
-            // Jangan lupa untuk menghapus gambar yang lama jika diperlukan
-            // Contoh: Storage::delete($course->image);
-            $validatedData['image'] = $request->file('image')->store('course-images');
+            if($request->oldImage) {
+                // Delete old image from both possible locations
+                if (file_exists(public_path('storage/' . $request->oldImage))) {
+                    unlink(public_path('storage/' . $request->oldImage));
+                } elseif (file_exists(storage_path('app/public/' . $request->oldImage))) {
+                    unlink(storage_path('app/public/' . $request->oldImage));
+                }
+            }
+            // Store new image in public/storage/course-images
+            $imagePath = $request->file('image')->store('course-images', 'public_direct');
+            $validatedData['image'] = 'course-images/' . basename($imagePath);
         }
 
         $validatedData['user_id'] = auth()->user()->id;

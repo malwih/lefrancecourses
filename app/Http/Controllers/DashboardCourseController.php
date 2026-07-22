@@ -60,7 +60,9 @@ class DashboardCourseController extends Controller
         ]);
 
         if ($request->file('image')) {
-            $validatedData['image'] = $request->file('image')->store('course-images');
+            // Store in public/storage/course-images
+            $imagePath = $request->file('image')->store('course-images', 'public_direct');
+            $validatedData['image'] = 'course-images/' . basename($imagePath);
         }
 
         $validatedData['user_id'] = auth()->user()->id;
@@ -90,7 +92,11 @@ class DashboardCourseController extends Controller
         $rules = [
             'title' => 'required|max:255',
             'image' => 'image|file|max:51200',
-            'body' => 'required'
+            'body' => 'required',
+            'price' => 'required',
+            'term' => 'required|max:255',
+            'schedule' => 'required',
+            'link_payment' => 'required|max:255'
         ];
 
         if ($request->slug != $course->slug) {
@@ -98,6 +104,20 @@ class DashboardCourseController extends Controller
         }
 
         $validatedData = $request->validate($rules);
+
+        if ($request->file('image')) {
+            // Delete old image if exists
+            if ($course->image) {
+                if (file_exists(public_path('storage/' . $course->image))) {
+                    unlink(public_path('storage/' . $course->image));
+                } elseif (file_exists(storage_path('app/public/' . $course->image))) {
+                    unlink(storage_path('app/public/' . $course->image));
+                }
+            }
+            // Store new image
+            $imagePath = $request->file('image')->store('course-images', 'public_direct');
+            $validatedData['image'] = 'course-images/' . basename($imagePath);
+        }
 
         if ($request->file('image')) {
             // Sesuaikan pengelolaan gambar sesuai kebutuhan Anda

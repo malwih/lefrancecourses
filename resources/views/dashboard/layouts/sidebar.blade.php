@@ -1,7 +1,7 @@
 <aside id="logo-sidebar" class="fixed top-0 left-0 z-40 w-64 h-screen pt-16 transition-transform -translate-x-full bg-white/90 backdrop-blur-md border-r border-gray-200 sm:translate-x-0" aria-label="Sidebar">
     <div class="h-full px-3 pb-4 overflow-y-auto">
         <!-- User Profile -->
-        <div class="flex flex-col items-center pt-6 pb-4 border-b border-gray-200">
+        <div class="flex flex-col items-center mt-10 pt-10 pb-4 border-b border-gray-200">
             <div class="w-24 h-24 mb-3 rounded-full bg-gradient-to-br from-blue-400 via-blue-600 to-blue-800 p-1 transform transition-all duration-300 hover:scale-105">
                 <div class="w-full h-full rounded-full bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center">
                     <div class="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center">
@@ -12,7 +12,9 @@
                 </div>
             </div>
             <h5 class="text-lg font-medium text-gray-900">{{ auth()->user()->name }}</h5>
-            <span class="text-sm text-gray-500">Student</span>
+            <span class="text-sm {{ auth()->user()->is_admin ? 'text-orange-500 font-medium' : 'text-gray-500' }}">
+                {{ auth()->user()->is_admin ? 'Admin' : 'Student' }}
+            </span>
         </div>
 
         <!-- Navigation -->

@@ -2,7 +2,40 @@
 
 @section('container')
 <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-md w-full space-y-8 bg-white rounded-2xl shadow-xl p-8 sm:p-10">
+    <div class="flex flex-col md:flex-row gap-8 max-w-5xl w-full">
+        <!-- Demo Account Alert Box -->
+        <div class="w-full md:w-1/3 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl shadow-xl p-8 text-white transform transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl">
+            <div class="flex items-center mb-4">
+                <svg class="w-8 h-8 mr-2 text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <h3 class="text-xl font-bold">Demo Account</h3>
+            </div>
+            <p class="text-blue-100 mb-4">Try our platform with a demo admin account:</p>
+            <div class="bg-blue-700 bg-opacity-30 p-4 rounded-lg mb-4 border border-blue-400 border-opacity-30">
+                <div class="flex items-center mb-2">
+                    <svg class="w-5 h-5 mr-2 text-blue-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                    <span class="font-mono">Email: demoadmin@gmail.com</span>
+                </div>
+                <div class="flex items-center">
+                    <svg class="w-5 h-5 mr-2 text-blue-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                    <span class="font-mono">Password: demoadmin123</span>
+                </div>
+            </div>
+            <div class="flex items-center text-sm text-blue-200">
+                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>This account has admin privileges</span>
+            </div>
+        </div>
+        
+        <!-- Login Form -->
+        <div class="w-full md:w-2/3 bg-white rounded-2xl shadow-xl p-8 sm:p-10">
         <!-- Logo and Heading -->
         <div class="text-center">
             <h2 class="text-3xl font-extrabold text-gray-900">

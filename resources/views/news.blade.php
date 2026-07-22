@@ -23,7 +23,13 @@
                 <div class="relative overflow-hidden h-48">
                     @if ($n->image)
                         <a href="/news/{{ $n->slug }}">
-                            <img src="{{ asset('storage/' . $n->image) }}" alt="{{ $n->title }}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                            @if(file_exists(public_path('storage/' . $n->image)))
+                                <img src="{{ asset('storage/' . $n->image) }}" alt="{{ $n->title }}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                            @elseif(file_exists(storage_path('app/public/' . $n->image)))
+                                <img src="{{ asset('storage/' . $n->image) }}" alt="{{ $n->title }}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                            @else
+                                <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="{{ $n->title }}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                            @endif
                         </a>
                     @else
                         <a href="/news/{{ $n->slug }}">

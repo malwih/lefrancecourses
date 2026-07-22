@@ -37,7 +37,13 @@
             <div class="md:w-1/3">
                 @if($course->image)
                     <div class="relative rounded-2xl overflow-hidden shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500">
-                        <img src="{{ asset('storage/' . $course->image) }}" alt="{{ $course->title }}" class="w-full h-auto object-cover">
+                        @if(file_exists(public_path('storage/' . $course->image)))
+                            <img src="{{ asset('storage/' . $course->image) }}" alt="{{ $course->title }}" class="w-full h-auto object-cover">
+                        @elseif(file_exists(storage_path('app/public/' . $course->image)))
+                            <img src="{{ asset('storage/' . $course->image) }}" alt="{{ $course->title }}" class="w-full h-auto object-cover">
+                        @else
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="{{ $course->title }}" class="w-full h-auto object-cover">
+                        @endif
                     </div>
                 @else
                     <div class="relative rounded-2xl overflow-hidden shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500">

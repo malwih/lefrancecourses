@@ -1,10 +1,5 @@
 require('./bootstrap');
 
-import Vue from 'vue';
-import SortSelector from './components/SortSelector.vue';
+import { createApp } from 'vue';
 
-Vue.component('sort-selector', SortSelector);
-
-const app = new Vue({
-    el: '#app',
-});
+createApp({}).mount('#app');
